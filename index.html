@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF CHAOS MODE 💀🔥</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#111;
+      transition:0.1s;
+    }
+
+    .card{
+      width:380px;
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      position:relative;
+      z-index:10;
+      box-shadow:0 10px 35px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      margin-bottom:25px;
+      color:#222;
+      font-size:30px;
+    }
+
+    .buttons{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      position:absolute;
+      border:none;
+      padding:13px 28px;
+      border-radius:14px;
+      color:white;
+      cursor:pointer;
+      font-size:18px;
+      transition:0.2s;
+    }
+
+    #yesBtn{
+      background:#22c55e;
+      left:70px;
+      top:40px;
+    }
+
+    #noBtn{
+      background:#ef4444;
+      left:210px;
+      top:40px;
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.1);
+    }
+
+    .result{
+      margin-top:25px;
+      min-height:60px;
+      font-size:21px;
+      font-weight:bold;
+      color:#ff6600;
+    }
+
+    /* ===================== */
+    /* MODE KIAMAT */
+    /* ===================== */
+
+    .shake{
+      animation:
+      shakeX 0.03s infinite,
+      shakeY 0.02s infinite,
+      rotateCrazy 0.05s infinite,
+      zoomCrazy 0.08s infinite;
+    }
+
+    @keyframes shakeX{
+      0%{transform:translateX(-40px);}
+      25%{transform:translateX(40px);}
+      50%{transform:translateX(-35px);}
+      75%{transform:translateX(35px);}
+      100%{transform:translateX(0);}
+    }
+
+    @keyframes shakeY{
+      0%{margin-top:-30px;}
+      25%{margin-top:30px;}
+      50%{margin-top:-25px;}
+      75%{margin-top:25px;}
+      100%{margin-top:0;}
+    }
+
+    @keyframes rotateCrazy{
+      0%{rotate:-3deg;}
+      25%{rotate:3deg;}
+      50%{rotate:-2deg;}
+      75%{rotate:2deg;}
+      100%{rotate:0deg;}
+    }
+
+    @keyframes zoomCrazy{
+      0%{scale:1;}
+      25%{scale:1.08;}
+      50%{scale:0.95;}
+      75%{scale:1.1;}
+      100%{scale:1;}
+    }
+
+    /* emoji chaos */
+
+    .emoji{
+      position:fixed;
+      font-size:40px;
+      z-index:9999;
+      pointer-events:none;
+      animation:fall 3s linear forwards;
+    }
+
+    @keyframes fall{
+      from{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+      }
+
+      to{
+        transform:translateY(120vh) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    /* gambar random */
+
+    .meme{
+      position:fixed;
+      width:170px;
+      z-index:999;
+      animation-duration:1.5s;
+      animation-fill-mode:forwards;
+      pointer-events:none;
+    }
+
+    .top{
+      top:-250px;
+      left:50%;
+      transform:translateX(-50%);
+      animation-name:topAnim;
+    }
+
+    .bottom{
+      bottom:-250px;
+      left:50%;
+      transform:translateX(-50%);
+      animation-name:bottomAnim;
+    }
+
+    .left{
+      left:-250px;
+      top:50%;
+      transform:translateY(-50%);
+      animation-name:leftAnim;
+    }
+
+    .right{
+      right:-250px;
+      top:50%;
+      transform:translateY(-50%);
+      animation-name:rightAnim;
+    }
+
+    @keyframes topAnim{
+      to{
+        top:20px;
+        transform:translateX(-50%) rotate(360deg);
+      }
+    }
+
+    @keyframes bottomAnim{
+      to{
+        bottom:20px;
+        transform:translateX(-50%) rotate(-360deg);
+      }
+    }
+
+    @keyframes leftAnim{
+      to{
+        left:20px;
+        transform:translateY(-50%) rotate(360deg);
+      }
+    }
+
+    @keyframes rightAnim{
+      to{
+        right:20px;
+        transform:translateY(-50%) rotate(-360deg);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <h1>FF GA?🔥</h1>
+
+    <div class="buttons">
+
+      <button id="yesBtn">
+        GAS 😎
+      </button>
+
+      <button id="noBtn">
+        GA DLU 
+      </button>
+
+    </div>
+
+    <div class="result" id="result"></div>
+
+  </div>
+
+  <script>
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+
+    // tombol engga kabur
+    noBtn.addEventListener("mouseover", ()=>{
+
+      const x =
+      Math.random() * (window.innerWidth - 120);
+
+      const y =
+      Math.random() * (window.innerHeight - 70);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+    });
+
+    // tombol GAS
+    yesBtn.addEventListener("click", ()=>{
+
+      result.innerHTML =
+      "ANJIRRR AUTO CHAOS MODE AKTIF 💀🔥";
+
+      // getar brutal
+      document.body.classList.add("shake");
+
+      // background disco chaos
+      setInterval(()=>{
+
+        const colors = [
+
+          "#ff0000",
+          "#00ff00",
+          "#0000ff",
+          "#ffff00",
+          "#ff00ff",
+          "#00ffff",
+          "#ff6600",
+          "#ffffff"
+
+        ];
+
+        document.body.style.background =
+        colors[Math.floor(Math.random()*colors.length)];
+
+      },50);
+
+      // emoji hujan
+      const emojis = [
+        "🗿","💀","😭","🔥","😎",
+        "🚀","🍜","🎧","👑"
+      ];
+
+      for(let i=0;i<100;i++){
+
+        const emoji =
+        document.createElement("div");
+
+        emoji.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        emoji.classList.add("emoji");
+
+        emoji.style.left =
+        Math.random() * window.innerWidth + "px";
+
+        emoji.style.fontSize =
+        (20 + Math.random()*60) + "px";
+
+        emoji.style.animationDuration =
+        (1 + Math.random()*3) + "s";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(()=>{
+          emoji.remove();
+        },4000);
+
+      }
+
+      // gambar chaos dari 4 arah
+      const images = [
+
+        "img/1.jpg",
+        "img/1.jpg",
+        "img/2.jpg",
+        "img/2.jpg"
+
+      ];
+
+      const positions = [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ];
+
+      for(let i=0;i<4;i++){
+
+        const img =
+        document.createElement("img");
+
+        img.src = images[i];
+
+        img.classList.add("meme");
+        img.classList.add(positions[i]);
+
+        document.body.appendChild(img);
+
+        setTimeout(()=>{
+          img.remove();
+        },5000);
+
+      }
+
+      // popup random
+      setTimeout(()=>{
+        alert("LOGIN ATAU HP LU MELEDAK?");
+      },500);
+
+      setTimeout(()=>{
+        alert("SEGAME  ❌ 15 GAME  ✅");
+      },1500);
+
+      setTimeout(()=>{
+        alert("CPU HP LU MENANGIS 💀");
+      },2500);
+
+    });
+
+  </script>
+
+</body>
+</html>
